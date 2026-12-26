@@ -7,188 +7,202 @@
   <style>
     :root { color-scheme: light dark; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-           max-width: 780px; margin: 40px auto; padding: 0 20px 64px; line-height: 1.7;
-           color: #1c1c1e; background: #fff; }
-    @media (prefers-color-scheme: dark) { body { color: #e8e8ea; background: #131316; } a { color: #6fb3a0; } }
-    h1 { font-size: 26px; line-height: 1.3; }
-    h2 { font-size: 19px; margin-top: 36px; }
-    h3 { font-size: 16px; margin-top: 24px; }
-    p, li { margin: 8px 0; }
-    table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 15px; }
-    th, td { border: 1px solid rgba(128,128,128,.35); padding: 8px 10px; text-align: left; vertical-align: top; }
-    code { font-size: 14px; background: rgba(128,128,128,.15); padding: 1px 5px; border-radius: 4px; }
-    .lead { font-size: 17px; }
-    footer { margin-top: 48px; font-size: 14px; opacity: .75; }
+           max-width: 760px; margin: 32px auto; padding: 0 20px 56px; line-height: 1.65;
+           overflow-wrap: anywhere; color: #1c1c1e; background: #fff; }
+    a { color: #006451; text-underline-offset: .15em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    h1 { font-size: 1.625rem; line-height: 1.3; }
+    h2 { font-size: 1.25rem; line-height: 1.4; margin-top: 2em; }
+    h3 { font-size: 1.0625rem; line-height: 1.45; margin-top: 1.6em; }
+    h2, h3 { scroll-margin-top: 1em; }
+    p, li { margin: .65em 0; }
+    ul { padding-inline-start: 1.4em; }
+    code { font-size: .94em; background: rgba(128,128,128,.15); padding: 1px 5px; border-radius: 4px; }
+    .language { text-align: right; }
+    .lead { font-size: 1.0625rem; }
+    footer { margin-top: 3em; padding-top: .75em; border-top: 1px solid rgba(128,128,128,.4); }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e8e8ea; background: #131316; }
+      a { color: #81d8bf; }
+    }
+    @media (max-width: 480px) {
+      body { margin-top: 16px; padding-inline: 16px; }
+      h1 { font-size: 1.45rem; }
+    }
   </style>
 </head>
 <body>
 
+<p class="language"><a href="privacy-ru.html" lang="ru" hreflang="ru">Русская версия</a></p>
 <h1>Privacy Policy for Autozond</h1>
-<p><strong>Effective 24 August 2026.</strong></p>
+<p><strong>Effective 26 December 2026.</strong></p>
 
-<p class="lead">Autozond is a car diagnostics app that talks to your vehicle through an ELM327
-(OBD-II) adapter. Everything the app collects, where it goes and how to delete it is listed below.
-If anything here is unclear, write to us — the address is at the bottom of the page.</p>
+<p class="lead">Autozond lets you check your car using an ELM327 (OBD-II) adapter.
+This update explains what the app sends when a connection fails, how it calculates GPS speed
+and what a voluntary report contains.</p>
 
-<h2>1. In short</h2>
+<h2>1. In brief</h2>
 <ul>
-  <li>The app works without an account. An email address is needed only to buy Pro or to voluntarily
-      submit a diagnostic report.</li>
-  <li>The <strong>precise location</strong> permission is used solely as a source of vehicle speed.
-      Coordinates are never read, stored or transmitted.</li>
-  <li>Data read from your car (fault codes, odometer, sensor readings, VIN) stays
-      <strong>on your device</strong> and is not sent to a server by default.</li>
-  <li>We do not sell or share data with third parties for advertising. The app has no ads.</li>
+  <li>Basic diagnostics work without an account. Sign in by email to buy or restore Pro
+      or send a report through “Help the project”.</li>
+  <li>Your scan history and trip records stay on your phone. The app does not record your route
+      or send your GPS coordinates.</li>
+  <li>Usage information and technical error reports are sent <strong>automatically</strong>.
+      <a href="#analytics">Section 2.4</a> explains what they include.</li>
+  <li>The detailed report that helps us improve diagnostics is sent
+      <a href="#contribution">with your consent</a> and linked to your account.</li>
+  <li>There are no ads in the app. We do not sell your data or share it for advertising.</li>
 </ul>
 
-<h2>2. What data is collected</h2>
+<h2>2. What data we process</h2>
 
-<h3>2.1. Email address</h3>
-<p>Requested in two cases only: when buying Pro, and when voluntarily submitting a diagnostic
-report. Sign-in uses a one-time code (OTP); there is no password. The address is used to:</p>
+<h3>2.1. Account and email</h3>
+<p>We send a one-time sign-in code to your email address. No password is required.
+The server uses your account ID to check your purchase and Pro access, including when you
+reinstall the app or change phones. The same ID links voluntary reports to your account.</p>
+<p>Supabase (Supabase Inc.) handles sign-in and stores account data. The project database
+is in the European Union. We do not send marketing emails.</p>
+
+<h3 id="location">2.2. Precise location</h3>
+<p><strong>GPS speed.</strong> The trip computer and acceleration test can use your phone
+to measure speed if you select GPS or if your car does not provide OBD-II speed in automatic
+mode. This requires precise location permission.</p>
+<p>The app receives location updates from Android and uses the speed they provide.
+If speed is missing or stays at zero, the phone can calculate speed from the distance
+and time between two positions. It temporarily keeps the previous position in memory for
+this calculation. The app does not write coordinates to files or send them off the device.
+Trip records can include speed, distance and fuel consumption.</p>
+<p>While you record a trip, a foreground service with a notification can keep measuring speed
+with the screen off. You can decline the permission or revoke it in Android settings.
+You can still use OBD-II speed if your car provides it.</p>
+<p><strong>Adapter discovery.</strong> On Android 11 and earlier, searching for Bluetooth devices
+may require location permission. Denying it may prevent discovery. On Android 12 and later,
+the app uses the nearby devices permission with the <code>neverForLocation</code> flag.
+The app does not use Bluetooth scan results to determine where you are.</p>
+
+<h3 id="vehicle">2.3. Vehicle data and files you share</h3>
+<p>The app processes fault codes, sensor readings, mileage, the VIN, firmware identifiers
+and on-board test results on your phone. To check available features, the app may send
+the vehicle make, app version and supported capabilities to our server. The server also
+checks your access when you download the Pro catalogue.</p>
+<p>The app looks up fault codes in an on-device reference database. If a translation
+is needed and unavailable locally, the app may send the English reference description
+and language codes to Google for translation.</p>
+<p><strong>Sharing files.</strong> You choose the app and recipient. Check the contents
+of any PDF report, trip spreadsheet, adapter log or diagnostic file before sending it.
+Depending on the file, it may contain a VIN, readings, fault codes, commands and full control
+unit responses. The recipient keeps their own copy.</p>
+
+<h3 id="analytics">2.4. Analytics and automatic error reports</h3>
+<p>We use three services to learn which features people use and where errors occur.
+These services can receive data even when you are signed out.</p>
 <ul>
-  <li>confirm a purchase belongs to you;</li>
-  <li>restore your access after a reinstall or a device change;</li>
-  <li>reply if you contacted support.</li>
+  <li><strong><a href="https://appmetrica.yandex.com/docs/en/data-security/google-data-safety">AppMetrica</a></strong> (Yandex LLC, Russia) receives usage events, crash information,
+      device model, Android and app versions, language, country, installation and device
+      identifiers.</li>
+  <li><strong><a href="https://support.google.com/analytics/answer/11593727?hl=en">Firebase Analytics</a></strong> (Google, United States and other countries)
+      receives usage events, an app instance identifier, and device, system and regional
+      information.</li>
+  <li><strong>Firebase Crashlytics</strong> (Google, United States and other countries)
+      receives error, crash and unresponsive app reports. These can contain stack traces, recent
+      actions in the app, app and Android versions, device model, memory information and
+      installation identifiers.</li>
 </ul>
-<p>Authentication is handled by <strong>Supabase Auth</strong> (Supabase Inc.) on servers located in
-the European Union. We send no marketing email.</p>
+<p>Usage events include screens viewed, features selected, access level (free or Pro),
+purchase steps, connection results and the number of faults found. When a description is
+requested, analytics may receive the fault code itself, such as <code>P0300</code>.
+Viewing a service reset guide may send the vehicle make.</p>
+<p><strong>Connection failures.</strong> If the adapter fails to connect or disconnects unexpectedly, the app
+automatically sends a summary to AppMetrica and Firebase Analytics. It includes a random
+connection attempt ID, connection type, stage, duration and cause of failure.
+The same ID links the summary to a technical report in Crashlytics.</p>
+<p>The technical report can include the time of the attempt, Bluetooth, Wi-Fi, permission,
+location service and power saving status, error codes, configuration and read commands,
+response types and lengths, adapter version, protocol and supply voltage. The app excludes
+your email, VIN, coordinates, Wi-Fi network name, adapter MAC and IP addresses, full control
+unit responses and original exception messages from this report. Delivery may be delayed.</p>
+<p>The phone keeps up to <strong>30 recent technical connection reports</strong>.
+They survive app restarts. New reports replace older ones. This local archive is excluded
+from backups. Its size does not determine how long the services retain their data.</p>
+<p>Online services can see the public IP address of your internet connection. It can indicate
+an approximate country, region or city. Analytics services may also receive the Android
+advertising ID (AAID) when available. You can reset or delete it in Android privacy settings.
+We do not create advertising profiles.</p>
 
-<h3>2.2. Precise location</h3>
-<p>The app declares the <code>ACCESS_FINE_LOCATION</code> permission for two reasons:</p>
-<ul>
-  <li><strong>Speed source.</strong> Some cars do not report vehicle speed over OBD-II. In that case
-      the trip computer and the acceleration test take speed from GNSS — from the Doppler shift of
-      the satellite signal. The app reads <em>only the speed value in km/h</em>. Latitude and
-      longitude are not extracted from the fix, not kept in memory, not written to any file and
-      never transmitted to us or to anyone else. You choose the speed source in settings; if OBD-II
-      is selected, location is not requested at all.</li>
-  <li><strong>Finding a Bluetooth adapter on Android 11 and below.</strong> On those versions a
-      system Bluetooth scan technically required the location permission. On Android 12 and above
-      the app uses <code>BLUETOOTH_SCAN</code> with the <code>neverForLocation</code> flag, which
-      means the system guarantees the app cannot derive location from scan results.</li>
-</ul>
-<p>While a trip is being recorded, <code>TripRecordingService</code> runs in the foreground service
-state (types <code>connectedDevice</code> and <code>location</code>) so the recording survives the
-screen turning off. The same limitation applies in the background: speed only.</p>
-<p>Before the permission is requested for the first time, the app explains separately why it is
-needed. Declining does not block the app — you only lose GPS speed on cars that do not report speed
-over OBD-II.</p>
+<h3 id="contribution">2.5. Voluntary reports through “Help the project”</h3>
+<p>In the “More” tab you can help us improve diagnostics for your make of car. The app scans
+your vehicle after you confirm in a separate dialog. You need to sign in to send the report.
+Our server on Supabase links it to your account ID.</p>
+<p>The report can include the vehicle make, app version, adapter and protocol details, voltage,
+supported parameters, control unit software identifiers, requests, responses and the adapter
+communication log. The log may also contain technical details about the app, such as a speed
+reading.</p>
+<p>The app masks the VIN it recognizes in the log as plain text or as an uninterrupted
+hexadecimal string. Responses split into parts may still contain fragments of the VIN. When the VIN is available, the phone also computes and sends a hash of it (HMAC-SHA256).
+This helps us identify duplicate reports, count distinct vehicles and check eligibility
+for a Pro reward.</p>
+<p>If submission fails, the app may offer to <a href="#vehicle">share a file</a>.
+You can close the sharing dialog without choosing a recipient.</p>
 
-<h3>2.3. Vehicle data</h3>
-<p>The app reads fault codes, sensor values, odometer readings, the VIN, firmware identifiers and
-on-board test results from the vehicle's control units. This data:</p>
-<ul>
-  <li>is processed on the device;</li>
-  <li>is partly stored locally (last scan, trip log, cached connection profile);</li>
-  <li>leaves the device only when you choose so — by sharing a PDF report, or by agreeing to submit
-      a report (see 2.5).</li>
-</ul>
-<p>The app <strong>never writes to control units</strong> — it only reads and clears fault codes.</p>
+<h3>2.6. Pro purchases</h3>
+<p>YooKassa (YooMoney) processes payments. When creating a payment, our server sends the amount
+and an account ID to YooKassa. You enter card details with YooKassa. The app does not receive
+or store them. To confirm purchases, our server stores the account reference, payment ID,
+amount, date and transaction status. An internal summary sent to the developer via Telegram
+may include the date, amount and payment ID. It excludes email addresses and card details.</p>
 
-<h3>2.4. Analytics and crash reporting</h3>
-<table>
-  <tr><th>Service</th><th>What it collects</th><th>Server location</th></tr>
-  <tr>
-    <td><strong>AppMetrica</strong> (Yandex LLC)</td>
-    <td>De-identified usage events: which screens were opened, whether the purchase screen was
-        shown, whether the adapter connected. Plus technical data the service collects itself:
-        device model, OS version, app version, language, country, install identifier,
-        Android advertising ID (AAID).</td>
-    <td>Russian Federation</td>
-  </tr>
-  <tr>
-    <td><strong>Firebase Analytics</strong> (Google)</td>
-    <td>The same usage events, app instance identifier, Android advertising ID (AAID), device
-        model, OS version, approximate
-        country.</td>
-    <td>United States and other locations of Google infrastructure</td>
-  </tr>
-  <tr>
-    <td><strong>Firebase Crashlytics</strong> (Google)</td>
-    <td>Crash and ANR reports: stack traces, app and OS version, device model, free memory,
-        a de-identified installation identifier.</td>
-    <td>United States and other locations of Google infrastructure</td>
-  </tr>
-</table>
-<p>None of these services receives your email, your VIN, your coordinates or the contents of your
-diagnostic data. Analytics exists so we can tell which features are used and on which cars the app
-fails to read.</p>
-<p>The Android advertising ID (AAID) is collected by the analytics SDKs themselves and serves
-anonymous statistics only: the app shows no ads, we build no advertising profiles and we pass this
-identifier to nobody. You can reset or delete it in Android settings under "Privacy" &rarr; "Ads".</p>
+<h3>2.7. Data on your device</h3>
+<p>Your phone may store scan history and notes, vehicle and adapter profiles, trip records,
+acceleration results, dashboard preferences, sign-in session data, signed proof of Pro access
+and the catalogue cache. The adapter log is kept in memory. Report files and exports may also
+remain in the app cache. After an update, a lookup counter from earlier versions may remain
+on your device.</p>
+<p>The app disables Android cloud backup and automatic transfer of app data to another phone.
+Files that you save separately or share remain where you put them.</p>
 
-<h3>2.5. Voluntary diagnostic report submission</h3>
-<p>The "More" tab offers a "Help the project" action: you can send us the result of a scan of your
-car so we can improve support for that make. It is <strong>entirely voluntary</strong> and runs only
-after you explicitly agree in a separate dialog. What is sent:</p>
-<ul>
-  <li>the make, the communication protocol and how each control unit answered;</li>
-  <li>the adapter dialog log <strong>with the VIN removed</strong> — both in plain text and in the
-      hexadecimal form of the response;</li>
-  <li>an <strong>irreversible VIN hash</strong> (HMAC-SHA256 with a secret salt). The VIN itself is
-      not transmitted. The hash exists only so the server does not grant a reward twice for the same
-      car; the VIN cannot be recovered from it.</li>
-</ul>
-
-<h3>2.6. Payments</h3>
-<p>Pro is paid for through <strong>YooKassa</strong> (YooMoney LLC). Card details are entered on
-YooKassa's side — the app does not see, receive or store them. From the payment service we receive
-only a payment identifier and its status. Processing of payment data is governed by YooKassa's own
-policy.</p>
-
-<h3>2.7. What is stored on the device only</h3>
-<ul>
-  <li>the counter of free code-description views;</li>
-  <li>the server-signed Pro entitlement token;</li>
-  <li>the cached adapter connection profile (protocol, handshake recipe, device identifier);</li>
-  <li>the trip log and acceleration test results;</li>
-  <li>the dashboard layout;</li>
-  <li>the last diagnostic scan;</li>
-  <li>the adapter dialog log (for debugging only; it does not survive an app restart).</li>
-</ul>
-<p>Cloud backup and device-to-device transfer are <strong>disabled</strong> for this app
-(<code>allowBackup="false"</code>), so none of this ends up in a Google cloud backup.</p>
+<h3>2.8. Support requests</h3>
+<p>When you contact us by email, Telegram or MAX, we receive your message, attachments and
+the contact details available through that channel, such as your email address, name or
+messaging ID. We use them to respond and investigate the issue. Before sending a file,
+remove anything you do not want to share.</p>
 
 <h2>3. Legal bases and retention</h2>
 <ul>
-  <li><strong>Email and the purchase record</strong> — basis: performance of our contract with you
-      (providing the access you paid for). Kept while the access is valid, and afterwards only to
-      the extent required by accounting and tax law.</li>
-  <li><strong>Analytics and crash reports</strong> — basis: our legitimate interest in keeping the
-      app working and improving it. Retention is governed by AppMetrica and Firebase.</li>
-  <li><strong>Voluntary diagnostic report</strong> — basis: your consent, given in a separate dialog
-      and revocable by writing to us.</li>
-  <li><strong>Location</strong> — not retained at all: the speed value is used in the moment and
-      never written down.</li>
+  <li><strong>Account and purchases.</strong> To perform our contract with you, we keep the
+      information needed to provide and restore access. After access ends, we keep purchase
+      records to the extent and for the period required by Russian accounting and tax law.</li>
+  <li><strong>Analytics and error reports.</strong> We rely on our legitimate interest in
+      maintaining and improving the app. Retention depends on the service and its settings.
+      <a href="https://firebase.google.com/support/privacy">Firebase Crashlytics</a>
+      starts deleting stack traces and associated identifiers after 90 days.</li>
+  <li><strong>Voluntary reports.</strong> We process these with your consent. You can withdraw
+      consent and ask us to delete the report or unlink it from your account.</li>
+  <li><strong>Location.</strong> With your permission, the app uses location to calculate speed. It replaces the previous
+      position in memory as it goes. Trip records do not include coordinates.</li>
 </ul>
 
-<h2>4. Your rights</h2>
-<p>You may:</p>
-<ul>
-  <li>ask what data about you we hold;</li>
-  <li>have it corrected;</li>
-  <li><strong>delete your account and the data linked to it</strong> — the procedure is on a
-      separate page: <a href="data-deletion.html">data deletion</a>;</li>
-  <li>withdraw consent to diagnostic report submission;</li>
-  <li>revoke the location permission in Android settings at any time;</li>
-  <li>erase all local data by clearing the app's storage in Android settings, or by uninstalling.</li>
-</ul>
+<h2 id="rights">4. How to manage your data</h2>
+<p>You can ask what information we hold about you, have it corrected, withdraw consent for
+a voluntary report or <a href="data-deletion.html">delete your account and associated data</a>.
+Email us at the address below. You can revoke location permission in Android settings.</p>
+<p>To erase local history, the cache and the technical report archive, clear the app’s storage
+in Android settings or uninstall it. Deleting server data requires a separate request.
+See the <a href="data-deletion.html">data deletion page</a> for instructions and timelines.</p>
 
 <h2>5. Children</h2>
-<p>The app is intended for vehicle owners and is not directed at children. We do not knowingly
-collect data from anyone under 18.</p>
+<p>The app is intended for vehicle owners and is not directed at children.
+We do not knowingly collect data from anyone under 18.</p>
 
 <h2>6. Changes to this policy</h2>
-<p>For material changes we will update the date at the top of this page and note it in the app or in
-the Google Play release notes.</p>
+<p>For material changes we will update the date at the top of this page and notify you
+in the app or in the Google Play release notes.</p>
 
 <h2>7. Contact</h2>
-<p>For any question about your data and privacy:
-<a href="mailto:developer.rch@gmail.com">developer.rch@gmail.com</a></p>
+<p>For questions about your data or privacy, email the developer of Autozond
+at <a href="mailto:developer.rch@gmail.com">developer.rch@gmail.com</a>.</p>
 
 <footer>
-  <p>Autozond · <a href="privacy-ru.html">Русская версия</a> ·
+  <p>Autozond · <a href="privacy-ru.html" lang="ru" hreflang="ru">Русская версия</a> ·
      <a href="data-deletion.html">Data deletion</a></p>
 </footer>
 
